@@ -1,37 +1,37 @@
 import classes from "./Counter.module.css";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
+import { counterActions } from "../store/counter";
 
 const Counter = () => {
-  const toggleCounterHandler = () => {};
-  const counter = useSelector((state) => state.counter);
+  const counter = useSelector((state) => state.counter.counter);
+  const show = useSelector((state) => state.counter.showCounter);
   const dispatch = useDispatch();
 
   const incrementHandler = () => {
-    dispatch({ type: "increment" });
-  };
-  const decrementHandler = () => {
-    dispatch({ type: "decrement" });
+    dispatch(counterActions.increment());
   };
 
-  const incrementHandlerByFive = () => {
-    dispatch({ type: "incrementby5" });
+  const decrementHandler = () => {
+    dispatch(counterActions.decrement());
   };
-  const decrementHandlerByFive = () => {
-    dispatch({ type: "decrementby5" });
+
+  const increaseHandler = () => {
+    dispatch(counterActions.increase(10));
+  };
+
+  const toggleCounterHandler = () => {
+    dispatch(counterActions.toggleCounter());
   };
 
   return (
     <main className={classes.counter}>
       <h1>Redux Counter</h1>
-      <div className={classes.value}>{counter}</div>
+      {show && <div className={classes.value}>{counter}</div>}
       <div>
         <button onClick={incrementHandler}>Increment</button>
+        <button onClick={increaseHandler}>Increase</button>
         <button onClick={decrementHandler}>Decrement</button>
-      </div>
-      <div>
-        <button onClick={incrementHandlerByFive}>IncrementBy5</button>
-        <button onClick={decrementHandlerByFive}>DecrementBy5</button>
       </div>
       <button onClick={toggleCounterHandler}>Toggle Counter</button>
     </main>
